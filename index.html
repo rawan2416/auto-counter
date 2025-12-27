@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Counter</title>
+    <style>
+        body{
+            background-color: rgb(222, 135, 135);
+            font-style: italic;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            color:rgb(139, 19, 19);
+        }
+        section{
+            display: grid;
+            justify-items: center;
+            gap: 20px;
+            font-size:40px;;
+        }
+        button{
+            height: 40px;
+            width: 100px;
+            background-color: rgb(139, 19, 19);
+            font-style: italic;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            color:rgb(222, 135, 135);
+            border-radius: 15px;
+            border-style: none;
+        }
+        button:hover{
+            background-color: rgb(222, 135, 135);
+            color: rgb(139, 19, 19);
+            transition-duration: 0.5s;
+        }
+        div{
+            display: flex;
+            gap: 30px;
+        }
+    </style>
+</head>
+<body>
+    <section>
+        <h1>Auto Counter</h1>
+        <p id="number">0</p>
+        <div>
+            <button id="start">Start</button>
+            <button id="stop">Stop</button>
+            <button id="reset">Reset</button>
+        </div>
+    </section>
+
+    <script>
+        let btn_str=document.getElementById("start");
+        let btn_stp=document.getElementById("stop");
+        let btn_rst=document.getElementById("reset");
+        let num=0;
+        let num_output=document.getElementById("number");
+        btn_str.addEventListener("click" , function(){
+           myInterval = setInterval( counter , 1000);
+        });
+        btn_stp.addEventListener("click" , function(){
+            clearInterval(myInterval);
+        });
+        btn_rst.addEventListener("click" , function(){
+           clearInterval(myInterval);
+           num=0;
+           num_output.innerHTML=num
+        });
+        function counter(){
+            num++;
+            num_output.innerHTML=num
+            if (num==20){
+                clearInterval(myInterval);
+            };
+            if (num % 2 == 0){
+                document.body.style.backgroundColor="white";
+            }else{
+                document.body.style.backgroundColor="rgb(222, 135, 135)";
+            };
+        };
+    </script>
+</body>
+</html>
